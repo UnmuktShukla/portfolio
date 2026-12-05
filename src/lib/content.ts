@@ -104,7 +104,7 @@ export const record = [
   },
   {
     years: "2025 — 26",
-    role: "Software Engineer",
+    role: "Junior Software Engineer",
     org: "Neurality Health",
     detail:
       "Built Juno and the Clinic Sync Service, and took both from prototype to production on systems clinics were already using.",
