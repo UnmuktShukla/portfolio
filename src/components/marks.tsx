@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 export function OutLink({
   href,
@@ -41,28 +41,55 @@ export function SectionHeading({
   id?: string;
 }) {
   return (
-    <div className="grid grid-cols-1 gap-4 border-t border-ink pt-8 lg:grid-cols-12 lg:gap-8">
-      <p className="font-mono text-[0.8125rem] tracking-[0.16em] text-mute uppercase lg:col-span-3 lg:pt-3">
-        {index}
-      </p>
-      <div className="lg:col-span-9">
-        <h2
-          id={id}
-          className="font-display text-[clamp(2.6rem,5vw,4.25rem)] leading-[0.92] font-medium tracking-[-0.03em]"
+    <div>
+      <Rule />
+      <div className="grid grid-cols-1 gap-4 pt-8 lg:grid-cols-12 lg:gap-8">
+        <p
+          data-reveal
+          className="flex items-center gap-2 font-mono text-[0.8125rem] tracking-[0.16em] text-mute uppercase lg:col-span-3 lg:pt-3"
         >
-          {title}
-        </h2>
-        {lede ? (
-          <p className="mt-4 max-w-xl text-lg leading-snug text-soft">{lede}</p>
-        ) : null}
+          <span
+            aria-hidden="true"
+            className="inline-block size-1.5 bg-accent"
+          />
+          {index}
+        </p>
+        <div
+          data-reveal
+          style={{ "--d": "80ms" } as CSSProperties}
+          className="lg:col-span-9"
+        >
+          <h2
+            id={id}
+            className="font-display text-[clamp(2.6rem,5vw,4.25rem)] leading-[0.92] font-medium tracking-[-0.03em]"
+          >
+            {title}
+          </h2>
+          {lede ? (
+            <p className="mt-4 max-w-xl text-lg leading-snug text-soft">
+              {lede}
+            </p>
+          ) : null}
+        </div>
       </div>
     </div>
   );
 }
 
+/** A full-width ink rule that draws itself in from the left. */
+export function Rule({ tone = "ink" }: { tone?: "ink" | "line" }) {
+  return (
+    <div
+      aria-hidden="true"
+      data-rule
+      className={`h-px w-full ${tone === "ink" ? "bg-ink" : "bg-line"}`}
+    />
+  );
+}
+
 export function Meta({ children }: { children: ReactNode }) {
   return (
-    <div className="font-mono text-[0.8125rem] tracking-[0.14em] text-mute uppercase lg:col-span-3 lg:pt-2">
+    <div className="font-mono text-[0.8125rem] tracking-[0.14em] text-mute uppercase lg:col-span-3 lg:pt-2 [&>p:first-child]:inline-block [&>p:first-child]:transition-[color,transform] [&>p:first-child]:duration-300 group-hover/entry:[&>p:first-child]:translate-x-1 group-hover/entry:[&>p:first-child]:text-accent">
       {children}
     </div>
   );

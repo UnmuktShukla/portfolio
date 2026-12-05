@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { record } from "@/lib/content";
 import { SectionHeading } from "@/components/marks";
 
@@ -15,12 +16,18 @@ export function Record() {
         lede="Ownership, in order. The engineering is at the top. The earlier lines are how the eye and the habits got there."
       />
       <ol className="mt-12">
-        {record.map((item) => (
+        {record.map((item, i) => (
           <li
             key={`${item.years}-${item.role}`}
-            className="grid grid-cols-1 gap-3 border-t border-ink py-7 lg:grid-cols-12 lg:gap-8 lg:py-8"
+            data-reveal
+            style={{ "--d": `${i * 60}ms` } as CSSProperties}
+            className="group relative grid grid-cols-1 gap-3 border-t border-ink py-7 motion-safe:transition-colors motion-safe:duration-300 hover:bg-raised lg:grid-cols-12 lg:gap-8 lg:py-8"
           >
-            <p className="font-mono text-[0.8125rem] tracking-[0.14em] text-mute uppercase lg:col-span-3 lg:pt-2">
+            <span
+              aria-hidden="true"
+              className="absolute top-0 bottom-0 left-0 w-[3px] origin-top scale-y-0 bg-accent motion-safe:transition-transform motion-safe:duration-300 group-hover:scale-y-100"
+            />
+            <p className="font-mono text-[0.8125rem] tracking-[0.14em] text-mute uppercase motion-safe:transition-transform motion-safe:duration-300 group-hover:translate-x-3 lg:col-span-3 lg:pt-2">
               {item.years}
             </p>
             <div className="lg:col-span-4">

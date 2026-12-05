@@ -58,9 +58,15 @@ export const clinicSpec = [
 ] as const;
 
 export const spiderStates = [
-  { title: "Idle", body: "Faces the cursor. After five still seconds, looks around." },
+  {
+    title: "Idle",
+    body: "Faces the cursor. After five still seconds, looks around.",
+  },
   { title: "Hang", body: "Let go near the ceiling and it snaps up and stays." },
-  { title: "Fall", body: "Let go anywhere else. Gravity, a landing, then idle." },
+  {
+    title: "Fall",
+    body: "Let go anywhere else. Gravity, a landing, then idle.",
+  },
   { title: "Drag", body: "Grabbing it interrupts whatever it was doing." },
 ] as const;
 

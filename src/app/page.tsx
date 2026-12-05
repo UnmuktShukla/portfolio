@@ -3,7 +3,9 @@ import { Close } from "@/components/close";
 import { Disciplines } from "@/components/disciplines";
 import { Hero } from "@/components/hero";
 import { Record } from "@/components/record";
+import { Reveal } from "@/components/reveal";
 import { SiteHeader } from "@/components/site-header";
+import { Ticker } from "@/components/ticker";
 import { Work } from "@/components/work";
 
 export default function Page() {
@@ -15,12 +17,14 @@ export default function Page() {
       <SiteHeader />
       <main id="content">
         <Hero />
+        <Ticker />
         <Work />
         <Record />
         <About />
         <Disciplines />
       </main>
       <Close />
+      <Reveal />
     </>
   );
 }

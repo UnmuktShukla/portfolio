@@ -1,4 +1,22 @@
-import { figure, heroIndex, profile } from "@/lib/content";
+import type { CSSProperties } from "react";
+import { heroIndex, profile } from "@/lib/content";
+import { JunoFigure } from "@/components/juno-figure";
+
+function Letters({ word, from }: { word: string; from: number }) {
+  return (
+    <span className="name-line" aria-hidden="true">
+      {[...word].map((ch, i) => (
+        <span
+          key={i}
+          className="name-ch"
+          style={{ "--i": from + i } as CSSProperties}
+        >
+          {ch}
+        </span>
+      ))}
+    </span>
+  );
+}
 
 export function Hero() {
   return (
@@ -17,11 +35,17 @@ export function Hero() {
           aria-label={profile.name}
           className="font-display text-[clamp(3.4rem,17vw,8.6rem)] leading-[0.8] font-medium tracking-[-0.045em] lg:col-span-8 lg:row-start-2"
         >
-          <span className="block">Unmukt</span>
-          <span className="mt-1 block lg:mt-2 lg:pl-[12%]">Shukla</span>
+          <Letters word="Unmukt" from={0} />
+          <span className="mt-1 block lg:mt-2 lg:pl-[12%]">
+            <Letters word="Shukla" from={6} />
+          </span>
         </h1>
 
-        <div className="max-w-sm lg:col-span-4 lg:col-start-9 lg:row-start-2 lg:max-w-none lg:pt-3">
+        <div
+          data-reveal
+          style={{ "--d": "450ms" } as CSSProperties}
+          className="max-w-sm lg:col-span-4 lg:col-start-9 lg:row-start-2 lg:max-w-none lg:pt-3"
+        >
           <p className="font-display text-[1.65rem] leading-[1.15] font-medium tracking-[-0.02em] text-pretty">
             I build the machinery that lets AI work inside real clinics.
           </p>
@@ -31,32 +55,13 @@ export function Hero() {
           </p>
         </div>
 
-        <figure className="border border-ink border-l-[3px] border-l-accent lg:col-span-7 lg:row-start-3">
-          <figcaption className="flex items-baseline justify-between gap-4 border-b border-ink px-4 py-2 font-mono text-[0.75rem] tracking-[0.14em] uppercase">
-            <span>How a fix gets proposed</span>
-            <span className="text-mute">Juno</span>
-          </figcaption>
-          <div className="grid grid-cols-1 gap-px bg-line sm:grid-cols-2">
-            {figure.map((step) => (
-              <div
-                key={step.n}
-                className="bg-paper px-4 py-4 motion-safe:transition-colors motion-safe:duration-150 hover:bg-raised"
-              >
-                <p className="font-mono text-[0.75rem] tracking-[0.14em] text-mute">
-                  {step.n}
-                </p>
-                <p className="mt-2 font-display text-2xl leading-none tracking-[-0.03em]">
-                  {step.title}
-                </p>
-                <p className="mt-2 text-pretty text-[0.98rem] leading-snug text-soft">
-                  {step.body}
-                </p>
-              </div>
-            ))}
-          </div>
-        </figure>
+        <JunoFigure />
 
-        <div className="flex flex-col justify-end lg:col-span-4 lg:col-start-9 lg:row-start-3">
+        <div
+          data-reveal
+          style={{ "--d": "650ms" } as CSSProperties}
+          className="flex flex-col justify-end lg:col-span-4 lg:col-start-9 lg:row-start-3"
+        >
           <p className="font-mono text-[0.8125rem] tracking-[0.16em] text-mute uppercase">
             Now
           </p>
@@ -66,21 +71,43 @@ export function Hero() {
           <p className="mt-3 max-w-xs text-soft">
             The current job is keeping those systems honest after the demo.
           </p>
-          <a href="#work" className="link mt-6 w-fit font-medium">
+          <a
+            href="#work"
+            className="group mt-6 inline-flex w-fit items-center gap-3 border border-ink px-5 py-3 font-mono text-[0.8125rem] tracking-[0.14em] uppercase shadow-[3px_3px_0_var(--ink)] motion-safe:transition-[transform,box-shadow,background-color,color] motion-safe:duration-200 hover:-translate-y-0.5 hover:bg-ink hover:text-paper hover:shadow-[5px_6px_0_var(--accent)] active:translate-y-0 active:shadow-none"
+          >
             See the work
+            <span
+              aria-hidden="true"
+              className="inline-block motion-safe:transition-transform motion-safe:duration-200 group-hover:translate-y-0.5"
+            >
+              ↓
+            </span>
           </a>
         </div>
       </div>
 
-      <nav aria-label="Contents" className="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-ink pt-5 sm:grid-cols-4">
+      <nav
+        aria-label="Contents"
+        className="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-ink pt-5 sm:grid-cols-4"
+      >
         {heroIndex.map((item) => (
           <a key={item.href} href={item.href} className="group block">
             <span className="font-mono text-[0.75rem] tracking-[0.16em] text-accent">
               {item.n}
             </span>
-            <span className="mt-1 block font-display text-[1.7rem] leading-none tracking-[-0.03em] transition-colors duration-150 group-hover:text-accent">
+            <span className="mt-1 flex items-baseline gap-2 font-display text-[1.7rem] leading-none tracking-[-0.03em] transition-colors duration-150 group-hover:text-accent">
               {item.label}
+              <span
+                aria-hidden="true"
+                className="text-xl opacity-0 motion-safe:-translate-x-1 motion-safe:transition-[opacity,transform] motion-safe:duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+              >
+                →
+              </span>
             </span>
+            <span
+              aria-hidden="true"
+              className="mt-3 block h-px origin-left scale-x-0 bg-accent motion-safe:transition-transform motion-safe:duration-300 group-hover:scale-x-100"
+            />
           </a>
         ))}
       </nav>

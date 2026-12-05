@@ -20,9 +20,14 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
-  --font-display: var(--font-fraunces), "Iowan Old Style", Palatino, "Palatino Linotype", serif;
-  --font-text: var(--font-newsreader), "Iowan Old Style", Palatino, "Palatino Linotype", serif;
-  --font-mono: var(--font-ibm), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-display:
+    var(--font-fraunces), "Iowan Old Style", Palatino, "Palatino Linotype",
+    serif;
+  --font-text:
+    var(--font-newsreader), "Iowan Old Style", Palatino, "Palatino Linotype",
+    serif;
+  --font-mono:
+    var(--font-ibm), ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
 html {
@@ -62,7 +67,9 @@ body {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
   text-decoration-color: var(--line);
-  transition: color 160ms ease, text-decoration-color 160ms ease;
+  transition:
+    color 160ms ease,
+    text-decoration-color 160ms ease;
 }
 
 .link:hover {
@@ -89,5 +96,150 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .link {
     transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Motion. Everything below is flat and 2D: lines draw, type rises, one red
+   moves. Entrance motion only runs while <html> has `motion`, which the
+   inline script in layout.tsx sets unless reduced motion is asked for.
+   ------------------------------------------------------------------------- */
+
+:root {
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+html.motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 700ms var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+
+html.motion [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+html.motion [data-rule] {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1100ms var(--ease-out);
+}
+
+html.motion [data-rule].is-in {
+  transform: scaleX(1);
+}
+
+/* The name, set letter by letter. */
+.name-line {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.1em 0.14em;
+  margin-block: -0.1em -0.14em;
+}
+
+.name-ch {
+  display: inline-block;
+}
+
+html.motion .name-ch {
+  transform: translateY(110%);
+  animation: name-rise 900ms var(--ease-out) forwards;
+  animation-delay: calc(var(--i) * 45ms + 120ms);
+}
+
+@keyframes name-rise {
+  to {
+    transform: none;
+  }
+}
+
+/* Juno's path: the active segment fills over one step. */
+.juno-fill {
+  width: 0;
+  animation-name: juno-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes juno-fill {
+  to {
+    width: 100%;
+  }
+}
+
+/* The tools ticker. Hover or focus pauses it. */
+.ticker {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 6%,
+    #000 94%,
+    transparent
+  );
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 48s linear infinite;
+}
+
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* The spider's legs scramble while it falls or is held. */
+.spider-scramble .spider-leg {
+  animation: leg-scramble 180ms ease-in-out infinite alternate;
+}
+
+@keyframes leg-scramble {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+
+/* The mobile index drops in. */
+.menu-drop:not([hidden]) .menu-item {
+  animation: menu-in 360ms var(--ease-out) both;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker {
+    mask-image: none;
+  }
+  .ticker-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+  }
+  .ticker-dup {
+    display: none;
+  }
+  .spider-scramble .spider-leg,
+  .menu-drop:not([hidden]) .menu-item {
+    animation: none;
   }
 }

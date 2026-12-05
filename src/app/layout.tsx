@@ -66,9 +66,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${display.variable} ${text.variable} ${mono.variable} h-full antialiased`}
     >
       <body className="min-h-full font-text">
+        {/* Turn on entrance motion before first paint, unless the visitor
+            asked for less. If the page script never arrives, take it back so
+            nothing stays hidden. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var d=document.documentElement;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("motion");setTimeout(function(){if(!d.dataset.revealReady)d.classList.remove("motion")},3500)})();`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
