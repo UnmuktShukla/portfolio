@@ -17,7 +17,15 @@ export function Close() {
           data-reveal
           className="mt-6 max-w-4xl font-display text-[clamp(2.4rem,5.5vw,4.75rem)] leading-[0.95] font-medium tracking-[-0.035em] text-pretty"
         >
-          If it has to work on a Tuesday, I want to build it.
+          Let’s build something that works.
+        </p>
+        <p
+          data-reveal
+          style={{ "--d": "60ms" } as CSSProperties}
+          className="mt-5 max-w-xl text-lg leading-snug text-[#cfc6b6]"
+        >
+          Have a role, a project or an idea in mind? Email is the quickest way
+          to reach me.
         </p>
         <div
           data-reveal

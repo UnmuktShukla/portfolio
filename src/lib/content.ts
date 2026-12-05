@@ -1,129 +1,153 @@
 export const profile = {
   name: "Unmukt Shukla",
-  location: "Lucknow",
-  role: "SDE-1, Neurality Health",
+  title: "Software Engineer",
+  location: "Lucknow, India",
+  role: "SDE-1 at Neurality Health",
   github: "https://github.com/UnmuktShukla",
   linkedin: "https://www.linkedin.com/in/unmukt-shukla-216841217",
   email: "unmukt2003shukla@gmail.com",
+  summary:
+    "Software engineer building AI tools, backend systems and web interfaces. SDE-1 at Neurality Health, based in Lucknow, India.",
 };
 
 export const nav = [
-  { href: "#work", label: "Work" },
-  { href: "#record", label: "Record" },
+  { href: "#work", label: "Projects" },
+  { href: "#record", label: "Experience" },
   { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
 ] as const;
 
 export const heroIndex = [
-  { n: "01", href: "#work", label: "Work" },
-  { n: "02", href: "#record", label: "Record" },
+  { n: "01", href: "#work", label: "Projects" },
+  { n: "02", href: "#record", label: "Experience" },
   { n: "03", href: "#about", label: "About" },
-  { n: "04", href: "#disciplines", label: "Practice" },
+  { n: "04", href: "#disciplines", label: "Skills" },
 ] as const;
 
-export const figure = [
+/** The hero's "What I work on" panel. */
+export const focusAreas = [
   {
     n: "01",
-    title: "Logs",
-    body: "Application events, and the trace of what just failed.",
+    title: "AI & agents",
+    body: "LLM agents with clear guardrails, built with LangGraph.",
+    example: "Juno",
+    href: "#juno",
   },
   {
     n: "02",
-    title: "Context",
-    body: "Code and the session, cut to what the question needs.",
+    title: "Backend",
+    body: "APIs, databases and background jobs in Python, Django and FastAPI.",
+    example: "Ticketing System",
+    href: "#in-progress",
   },
   {
     n: "03",
-    title: "Bounds",
-    body: "Guardrails, before the model is allowed to move.",
+    title: "Integrations",
+    body: "Connecting existing software to the cloud with Windows services, ODBC and REST.",
+    example: "Clinic Sync Service",
+    href: "#clinic-sync",
   },
   {
     n: "04",
-    title: "Action",
-    body: "A suggested fix. Or a stop, if the graph says so.",
+    title: "Frontend & design",
+    body: "Websites and apps in React and Next.js, backed by UI/UX design experience.",
+    example: "School website",
+    href: "#school-site",
   },
 ] as const;
 
 export const clinicSpec = [
-  { label: "Where", value: "A Windows service, sitting beside the clinic." },
-  { label: "Read", value: "The practice database, over ODBC." },
-  { label: "Write", value: "REST, out to the cloud, as it happens." },
-  { label: "Replaced", value: "A third-party sync on its way out of support." },
-  { label: "Reach", value: "Real-time sync across 100+ client deployments." },
   {
-    label: "Also",
+    label: "Built as",
+    value: "A Windows service installed next to the clinic’s software.",
+  },
+  { label: "Reads from", value: "The clinic’s local database, over ODBC." },
+  {
+    label: "Sends to",
+    value: "Our cloud platform, through REST APIs, in real time.",
+  },
+  {
+    label: "Replaced",
+    value: "A third-party sync tool that was reaching end of support.",
+  },
+  { label: "Scale", value: "Running across 100+ client deployments." },
+  {
+    label: "Also built",
     value:
-      "Scheduling, rescheduling, updates, and cancellations in Django, so nobody retypes them.",
+      "Django workflows that book, reschedule, update and cancel appointments automatically, so staff don’t re-enter them.",
   },
 ] as const;
 
 export const spiderStates = [
   {
     title: "Idle",
-    body: "Faces the cursor. After five still seconds, looks around.",
+    body: "Watches your cursor. After five seconds still, it looks around.",
   },
-  { title: "Hang", body: "Let go near the ceiling and it snaps up and stays." },
+  {
+    title: "Hang",
+    body: "Let go near the top and it climbs up and hangs from a thread.",
+  },
   {
     title: "Fall",
-    body: "Let go anywhere else. Gravity, a landing, then idle.",
+    body: "Let go anywhere else and it drops with gravity, then lands.",
   },
-  { title: "Drag", body: "Grabbing it interrupts whatever it was doing." },
+  { title: "Drag", body: "Pick it up at any time, whatever it was doing." },
 ] as const;
 
 export const record = [
   {
-    years: "2026 —",
+    years: "2026 — now",
     role: "SDE-1",
     org: "Neurality Health",
     detail:
-      "Production AI and the services under it. The work is the copilot, the bounds around the agent, and the path from a clinic’s existing software into the cloud.",
+      "Building AI features and backend services for a healthcare product: Juno, the guardrails around its agent, and the service that syncs clinics’ software with the cloud.",
   },
   {
     years: "2025 — 26",
     role: "Software Engineer",
     org: "Neurality Health",
     detail:
-      "Joined to build Juno and the clinic bridge. A year of taking prototypes and making them behave on machines that were already in use.",
+      "Built Juno and the Clinic Sync Service, and took both from prototype to production on systems clinics were already using.",
   },
   {
     years: "2024",
     role: "Intern, Networking & Cybersecurity",
     org: "DRDO, Hyderabad",
     detail:
-      "A month with the Defence Research and Development Organisation. Networks, as they actually sit in a lab, not as a diagram.",
+      "One-month internship at the Defence Research and Development Organisation, working with real lab networks and their security.",
   },
   {
     years: "2024",
     role: "UI / UX Designer",
     org: "Satori XR, Chennai",
     detail:
-      "Interface work at an XR studio, overlapping the internship. The habit of deciding what a screen is for, before decorating it.",
+      "Designed interfaces for an XR studio, starting from what each screen needs to do before deciding how it looks.",
   },
   {
     years: "2023 — 24",
     role: "Design Head",
     org: "Photography Club, VIT Chennai",
     detail:
-      "A year responsible for how the club looked in public. Posters, identity, the small decisions that make a student group feel intentional.",
+      "Led the club’s visual identity for a year: posters, branding and event design.",
   },
   {
     years: "2021 — 25",
-    role: "B.Tech, CSE — AI & ML",
+    role: "B.Tech, Computer Science (AI & ML)",
     org: "VIT Chennai",
     detail:
-      "Computer science with a specialisation in artificial intelligence and machine learning. Google Cloud Digital Leader. Meta’s Principles of UX/UI Design.",
+      "Computer Science with a specialisation in Artificial Intelligence and Machine Learning.",
   },
 ] as const;
 
 export const disciplines = [
   {
     n: "01",
-    title: "AI systems",
+    title: "AI & agents",
     items: [
-      "Agent state and guardrails, with LangGraph",
-      "Context cut to the question, not the whole repo",
-      "Copilots that read logs, sessions, and code together",
-      "A refusal, when the graph does not allow the step",
+      "LangGraph",
+      "LLM agents and guardrails",
+      "Context management for LLMs",
+      "AI tools for debugging",
     ],
   },
   {
@@ -131,29 +155,34 @@ export const disciplines = [
     title: "Backend",
     items: [
       "Python, Django, FastAPI",
-      "PostgreSQL and Redis",
-      "Async jobs, retries, and cache invalidation",
-      "Docker, when the process actually needs it",
+      "PostgreSQL, Redis",
+      "Background jobs, retries, caching",
+      "Docker",
     ],
   },
   {
     n: "03",
-    title: "Integration",
+    title: "Integrations",
     items: [
-      "Windows services next to software you cannot replace",
-      "ODBC into a database that has to stay up",
-      "REST as the door to the cloud",
-      "Reverse-engineering a workflow before automating it",
+      "Windows services",
+      "ODBC and database sync",
+      "REST APIs",
+      "Automating legacy workflows",
     ],
   },
   {
     n: "04",
-    title: "Surfaces",
+    title: "Frontend & design",
     items: [
       "TypeScript, React, Next.js",
-      "Electron, for a thing that lives on the desktop",
-      "Interface design, practiced before it was a job requirement",
-      "Type, grid, and restraint, when the product is a page",
+      "Electron desktop apps",
+      "UI / UX design",
+      "Typography and layout",
     ],
   },
+] as const;
+
+export const certifications = [
+  "Google Cloud Digital Leader",
+  "Principles of UX/UI Design, Meta",
 ] as const;

@@ -1,4 +1,4 @@
-import { disciplines } from "@/lib/content";
+import { certifications, disciplines } from "@/lib/content";
 import type { CSSProperties } from "react";
 import { Rule, SectionHeading } from "@/components/marks";
 
@@ -11,9 +11,9 @@ export function Disciplines() {
     >
       <SectionHeading
         id="disciplines-title"
-        index="Practice"
-        title="Disciplines"
-        lede="Grouped by the kind of problem, not by how many logos fit on a line."
+        index="Toolkit"
+        title="Skills"
+        lede="The languages, tools and areas I work in."
       />
       <div className="mt-12">
         <Rule />
@@ -51,11 +51,8 @@ export function Disciplines() {
         </div>
       </div>
       <p className="mt-10 border-t border-line pt-4 font-mono text-[0.8125rem] tracking-[0.04em] text-soft">
-        Google Cloud Digital Leader
-        <span className="px-3 text-mute" aria-hidden="true">
-          ·
-        </span>
-        Principles of UX/UI Design, Meta
+        <span className="text-mute">Certifications: </span>
+        {certifications.join(" · ")}
       </p>
     </section>
   );

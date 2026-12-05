@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Unmukt Shukla, systems engineer";
+export const alt = "Unmukt Shukla, software engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -26,7 +26,7 @@ export default function OpenGraphImage() {
           letterSpacing: 4,
         }}
       >
-        <span>SYSTEMS</span>
+        <span>SOFTWARE ENGINEER</span>
         <span>LUCKNOW · 2026</span>
       </div>
       <div
@@ -42,8 +42,7 @@ export default function OpenGraphImage() {
         <span style={{ marginLeft: 80 }}>Shukla</span>
       </div>
       <div style={{ display: "flex", fontSize: 30, maxWidth: 820 }}>
-        Production AI for clinics. Bounded agents, and the bridges into old
-        software.
+        AI tools, backend systems and web interfaces. SDE-1 at Neurality Health.
       </div>
     </div>,
     { ...size },

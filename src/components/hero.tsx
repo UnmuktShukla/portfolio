@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { heroIndex, profile } from "@/lib/content";
-import { JunoFigure } from "@/components/juno-figure";
+import { FocusFigure } from "@/components/focus-figure";
 
 function Letters({ word, from }: { word: string; from: number }) {
   return (
@@ -26,9 +26,9 @@ export function Hero() {
     >
       <div className="grid flex-1 grid-cols-1 gap-y-8 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-10">
         <p className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-ink pb-3 font-mono text-[0.8125rem] tracking-[0.16em] text-mute uppercase lg:col-span-12">
-          <span>Fig. 01 — Systems</span>
+          <span>{profile.title}</span>
           <span>{profile.location}</span>
-          <span>2026</span>
+          <span>Portfolio · 2026</span>
         </p>
 
         <h1
@@ -47,15 +47,17 @@ export function Hero() {
           className="max-w-sm lg:col-span-4 lg:col-start-9 lg:row-start-2 lg:max-w-none lg:pt-3"
         >
           <p className="font-display text-[1.65rem] leading-[1.15] font-medium tracking-[-0.02em] text-pretty">
-            I build the machinery that lets AI work inside real clinics.
+            Software engineer building AI tools, backend systems and web
+            interfaces.
           </p>
           <p className="mt-4 text-lg leading-snug text-soft">
-            Bounded agents. And the bridges into software that was never meant
-            to meet a model.
+            I work across the stack, from LLM agents and APIs to the screens
+            people use. I like taking an idea from a working demo to something
+            reliable in production.
           </p>
         </div>
 
-        <JunoFigure />
+        <FocusFigure />
 
         <div
           data-reveal
@@ -63,25 +65,31 @@ export function Hero() {
           className="flex flex-col justify-end lg:col-span-4 lg:col-start-9 lg:row-start-3"
         >
           <p className="font-mono text-[0.8125rem] tracking-[0.16em] text-mute uppercase">
-            Now
+            Currently
           </p>
           <p className="mt-2 font-display text-[1.75rem] leading-[1.05] tracking-[-0.03em]">
             {profile.role}
           </p>
           <p className="mt-3 max-w-xs text-soft">
-            The current job is keeping those systems honest after the demo.
+            Building AI features and backend services for a healthcare product.
           </p>
           <a
             href="#work"
             className="group mt-6 inline-flex w-fit items-center gap-3 border border-ink px-5 py-3 font-mono text-[0.8125rem] tracking-[0.14em] uppercase shadow-[3px_3px_0_var(--ink)] motion-safe:transition-[transform,box-shadow,background-color,color] motion-safe:duration-200 hover:-translate-y-0.5 hover:bg-ink hover:text-paper hover:shadow-[5px_6px_0_var(--accent)] active:translate-y-0 active:shadow-none"
           >
-            See the work
+            View projects
             <span
               aria-hidden="true"
               className="inline-block motion-safe:transition-transform motion-safe:duration-200 group-hover:translate-y-0.5"
             >
               ↓
             </span>
+          </a>
+          <a
+            href="#contact"
+            className="link mt-4 w-fit font-mono text-[0.8125rem] tracking-[0.14em] uppercase"
+          >
+            Get in touch
           </a>
         </div>
       </div>

@@ -1,6 +1,6 @@
 # Unmukt Shukla
 
-Personal site for Unmukt Shukla, SDE-1 at Neurality Health. One long page: selected work, a record of roles, a short note on the person, and skills grouped by discipline.
+Portfolio site for Unmukt Shukla, software engineer (SDE-1 at Neurality Health). One long page: projects, experience, about, and skills.
 
 The page is a typeset document. Paper, one red, and a grid. Production work at Neurality sits first. Public projects link out to the live desk or the repository.
 

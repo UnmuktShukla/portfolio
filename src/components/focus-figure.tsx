@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { figure } from "@/lib/content";
+import { focusAreas as figure } from "@/lib/content";
 
 const STEP_MS = 2600;
 
-export function JunoFigure() {
+export function FocusFigure() {
   const [active, setActive] = useState(0);
   const [held, setHeld] = useState(false);
   const [pinned, setPinned] = useState(false);
@@ -50,17 +50,17 @@ export function JunoFigure() {
       onPointerLeave={() => setHeld(false)}
     >
       <figcaption className="flex items-center justify-between gap-4 border-b border-ink px-4 py-2 font-mono text-[0.75rem] tracking-[0.14em] uppercase">
-        <span>How a fix gets proposed</span>
+        <span>What I work on</span>
         <span className="flex items-center gap-3">
           <span className="text-mute" aria-hidden="true">
-            Juno · {figure[active].n}/0{figure.length}
+            {figure[active].n}/0{figure.length}
           </span>
           {reduced ? null : (
             <button
               type="button"
               onClick={() => setPinned((value) => !value)}
               className="-my-1 min-h-8 border border-line px-2 tracking-[0.14em] uppercase transition-colors duration-150 hover:border-ink"
-              aria-label={pinned ? "Play the steps" : "Pause the steps"}
+              aria-label={pinned ? "Play the slideshow" : "Pause the slideshow"}
             >
               {pinned ? "Play" : "Pause"}
             </button>
@@ -68,7 +68,7 @@ export function JunoFigure() {
         </span>
       </figcaption>
 
-      {/* The path the request takes: four segments that fill in turn. */}
+      {/* Four segments that fill in turn, one per area. */}
       <div className="grid grid-cols-4 gap-px bg-line" aria-hidden="true">
         {figure.map((step, i) => (
           <span key={step.n} className="relative block h-[3px] bg-paper">
@@ -132,6 +132,22 @@ export function JunoFigure() {
           );
         })}
       </div>
+
+      <a
+        href={figure[active].href}
+        className="group flex items-baseline justify-between gap-4 border-t border-ink px-4 py-3 font-mono text-[0.75rem] tracking-[0.14em] uppercase transition-colors duration-150 hover:bg-ink hover:text-paper"
+      >
+        <span>
+          <span className="text-mute group-hover:text-paper">Example · </span>
+          {figure[active].example}
+        </span>
+        <span
+          aria-hidden="true"
+          className="motion-safe:transition-transform motion-safe:duration-200 group-hover:translate-x-1"
+        >
+          →
+        </span>
+      </a>
     </figure>
   );
 }

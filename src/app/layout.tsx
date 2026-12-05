@@ -23,14 +23,14 @@ const mono = IBM_Plex_Mono({
 });
 
 const description =
-  "SDE-1 at Neurality Health. Production AI with guardrails, and the bridges between legacy clinic software and the cloud. Lucknow.";
+  "Software engineer building AI tools, backend systems and web interfaces. SDE-1 at Neurality Health, based in Lucknow, India.";
 
 export const metadata: Metadata = {
-  title: "Unmukt Shukla, systems engineer",
+  title: "Unmukt Shukla — Software Engineer",
   description,
   authors: [{ name: "Unmukt Shukla", url: "https://github.com/UnmuktShukla" }],
   openGraph: {
-    title: "Unmukt Shukla",
+    title: "Unmukt Shukla — Software Engineer",
     description,
     type: "website",
     locale: "en_IN",
@@ -41,7 +41,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Unmukt Shukla",
-  jobTitle: "SDE-1",
+  jobTitle: "Software Engineer",
   worksFor: {
     "@type": "Organization",
     name: "Neurality Health",

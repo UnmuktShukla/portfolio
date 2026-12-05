@@ -11,9 +11,9 @@ export function Record() {
     >
       <SectionHeading
         id="record-title"
-        index="Roles"
-        title="Record"
-        lede="Ownership, in order. The engineering is at the top. The earlier lines are how the eye and the habits got there."
+        index="Background"
+        title="Experience"
+        lede="Work, internships and education, most recent first."
       />
       <ol className="mt-12">
         {record.map((item, i) => (
