@@ -133,6 +133,18 @@ html.motion [data-rule].is-in {
   transform: scaleX(1);
 }
 
+/* Experience tree: the trunk grows down, one segment after another. */
+html.motion [data-trunk] {
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 600ms var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+
+html.motion [data-trunk].is-in {
+  transform: scaleY(1);
+}
+
 /* The name, set letter by letter. */
 .name-line {
   display: block;

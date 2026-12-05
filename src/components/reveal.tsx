@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 /**
- * Watches every [data-reveal] and [data-rule] element and marks it `is-in`
+ * Watches every [data-reveal], [data-rule] and [data-trunk] element and marks it `is-in`
  * once it scrolls into view. The CSS in globals.css only hides those
  * elements while <html> has the `motion` class, which the inline script in
  * layout.tsx sets (and takes back if this never runs).
@@ -14,7 +14,7 @@ export function Reveal() {
     root.dataset.revealReady = "1";
 
     const targets = document.querySelectorAll<HTMLElement>(
-      "[data-reveal], [data-rule]",
+      "[data-reveal], [data-rule], [data-trunk]",
     );
 
     if (!("IntersectionObserver" in window)) {
