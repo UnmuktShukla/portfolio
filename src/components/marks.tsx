@@ -94,3 +94,19 @@ export function Meta({ children }: { children: ReactNode }) {
     </div>
   );
 }
+
+/** Small bordered chips for what a project was made with. */
+export function Tags({ items }: { items: readonly string[] }) {
+  return (
+    <ul className="mt-6 flex flex-wrap gap-2" aria-label="Built with">
+      {items.map((item) => (
+        <li
+          key={item}
+          className="border border-line px-2.5 py-1 font-mono text-[0.75rem] tracking-[0.08em] text-soft transition-colors duration-150 hover:border-accent hover:text-accent"
+        >
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}

@@ -2,6 +2,8 @@ import { About } from "@/components/about";
 import { Close } from "@/components/close";
 import { Disciplines } from "@/components/disciplines";
 import { Hero } from "@/components/hero";
+import { DesignDrawer } from "@/components/design-drawer";
+import { DesignFiles } from "@/components/design-files";
 import { Record } from "@/components/record";
 import { Reveal } from "@/components/reveal";
 import { SiteHeader } from "@/components/site-header";
@@ -24,6 +26,9 @@ export default function Page() {
         <Disciplines />
       </main>
       <Close />
+      <DesignDrawer>
+        <DesignFiles />
+      </DesignDrawer>
       <Reveal />
     </>
   );

@@ -78,6 +78,78 @@ export const clinicSpec = [
   },
 ] as const;
 
+/**
+ * The design side, kept as a drawer of files. Each entry is one folder: its
+ * tab, the colour of its card, and what is written on it. Add a folder here
+ * and it gets a tab of its own.
+ */
+export const designFiles = [
+  {
+    id: "stop-motion",
+    tab: "Stop-motion",
+    tone: "cream",
+    title: "Small Potato Stuff",
+    kind: "Personal",
+    when: "2026",
+    tagline: "A 74-frame stop-motion, made on paper and scanned back in.",
+    stat: { label: "Frames", value: "74" },
+    specs: [
+      { label: "Medium", value: "Printed paper, cut by hand" },
+      { label: "Captured", value: "Flatbed scans, one frame at a time" },
+      { label: "Plays at", value: "6 frames a second" },
+    ],
+    steps: [
+      {
+        label: "Shot",
+        body: "Filmed a short stretch of road and split the clip into single frames.",
+      },
+      {
+        label: "Printed & cut",
+        body: "Printed every frame, then cut each figure out by hand and laid it into the scene.",
+      },
+      {
+        label: "Scanned & sequenced",
+        body: "Scanned the pages, cropped each frame and played them back in order. The paper grain and the small shifts between frames stay in.",
+      },
+    ],
+    tags: ["Stop-motion", "Print", "Paper", "Scanning"],
+    credit: "Fan piece. Spider-Man and related characters © Marvel.",
+  },
+  {
+    id: "satori-xr",
+    tab: "Satori XR",
+    tone: "rose",
+    title: "Satori XR",
+    kind: "UI / UX",
+    when: "2024",
+    tagline: "Interfaces for an XR studio in Chennai.",
+    stat: { label: "Role", value: "UI / UX" },
+    specs: [
+      { label: "Studio", value: "Satori XR, Chennai" },
+      {
+        label: "Approach",
+        value: "What each screen needs to do first, then how it looks",
+      },
+    ],
+    tags: ["UI design", "UX", "XR"],
+  },
+  {
+    id: "photo-club",
+    tab: "Photo club",
+    tone: "kraft",
+    title: "Photography Club",
+    kind: "Identity",
+    when: "2023 — 24",
+    tagline: "A year of the club’s visual identity at VIT Chennai.",
+    stat: { label: "Led for", value: "1 yr" },
+    specs: [
+      { label: "Role", value: "Design Head" },
+      { label: "Made", value: "Posters, branding and event design" },
+    ],
+    tags: ["Posters", "Branding", "Event design"],
+  },
+] as const;
+
 export const spiderStates = [
   {
     title: "Idle",

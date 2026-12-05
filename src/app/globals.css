@@ -9,6 +9,9 @@
   --line: #cdc4b4;
   --accent: #7c2a1f;
   --accent-ink: #f6f1e8;
+  /* Folder card colours for the design files. */
+  --rose: #ecd9d0;
+  --kraft: #d9cbb0;
 }
 
 @theme inline {
@@ -20,6 +23,8 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --color-rose: var(--rose);
+  --color-kraft: var(--kraft);
   --font-display:
     var(--font-fraunces), "Iowan Old Style", Palatino, "Palatino Linotype",
     serif;
@@ -226,6 +231,53 @@ html.motion .name-ch {
   }
 }
 
+/* The design drawer slides in from the right edge over a dimmed page. */
+.design-drawer::backdrop {
+  background: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+
+.design-drawer[open] {
+  animation: drawer-in 480ms var(--ease-out) both;
+}
+
+.design-drawer[open]::backdrop {
+  animation: backdrop-in 480ms ease both;
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Design files: a folder's contents settle in when its tab is pulled. */
+.file-in {
+  animation: file-in 420ms var(--ease-out) both;
+}
+
+@keyframes file-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Dotted paper inside an open folder. */
+.dot-paper {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--ink) 14%, transparent) 1px,
+    transparent 1.2px
+  );
+  background-size: 18px 18px;
+  background-position: 9px 9px;
+}
+
 /* The mobile index drops in. */
 .menu-drop:not([hidden]) .menu-item {
   animation: menu-in 360ms var(--ease-out) both;
@@ -251,6 +303,9 @@ html.motion .name-ch {
     display: none;
   }
   .spider-scramble .spider-leg,
+  .file-in,
+  .design-drawer[open],
+  .design-drawer[open]::backdrop,
   .menu-drop:not([hidden]) .menu-item {
     animation: none;
   }

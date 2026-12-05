@@ -1,22 +1,7 @@
 import type { ReactNode } from "react";
 import { clinicSpec } from "@/lib/content";
-import { Meta, OutLink, Rule, SectionHeading } from "@/components/marks";
+import { Meta, OutLink, Rule, SectionHeading, Tags } from "@/components/marks";
 import { SpiderPlayground } from "@/components/spider-playground";
-
-function Tags({ items }: { items: readonly string[] }) {
-  return (
-    <ul className="mt-6 flex flex-wrap gap-2" aria-label="Built with">
-      {items.map((item) => (
-        <li
-          key={item}
-          className="border border-line px-2.5 py-1 font-mono text-[0.75rem] tracking-[0.08em] text-soft transition-colors duration-150 hover:border-accent hover:text-accent"
-        >
-          {item}
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 function Entry({
   id,
